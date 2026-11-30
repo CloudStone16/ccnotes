@@ -12,6 +12,8 @@
     "unitNo": { "type": "integer", "minimum": 1 },
     "title": { "type": "string", "minLength": 1 },
     "summary": { "type": "string", "minLength": 1 },
+    "singlePage": { "type": "boolean" },
+    "navLabel": { "type": "string", "minLength": 1, "maxLength": 6 },
     "builtAt": { "type": "string", "format": "date-time" },
     "sourceDecks": {
       "type": "array", "minItems": 1,

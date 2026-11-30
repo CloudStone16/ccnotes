@@ -144,6 +144,14 @@ practice items, and constrains it to answer from the unit's own material with `s
 
 ---
 
+## Analyse past papers (ESA / PYQs)
+
+Drop a subject's past exam papers (one or more PDFs) in `inbox/<subject>/<folder>/` and ask your agent to run the
+`ccnotes-pyq` skill. It has subagents extract every question (including image-only tables), ranks the most-asked topics
+per unit with `tools/pyq-aggregate.mjs`, looks for setter patterns, and writes two single-page notes in that subject:
+an **analysis + prediction** note (sidebar badge `ESA`) and a **sample paper** with worked solutions (badge `MOCK`).
+By default the first digit of a question number is its unit (`2.c` is Unit 2).
+
 ## Delete a unit
 
 ```bash

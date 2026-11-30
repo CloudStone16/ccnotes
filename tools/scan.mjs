@@ -26,12 +26,12 @@ export function scan() {
         if (!subjects.has(m.subject)) subjects.set(m.subject, { subject: m.subject, subjectSlug: subjSlug, units: [] });
         subjects.get(m.subject).units.push({
           id: m.id, alias: m.alias, unitNo: m.unitNo, title: m.title, summary: m.summary || "",
-          path: relPath, status, sections: (m.sections || []).map((s) => ({ n: s.n, slug: s.slug, title: s.title, file: s.file, topics: s.topics || [] })),
+          path: relPath, status, singlePage: !!m.singlePage, navLabel: m.navLabel || null, sections: (m.sections || []).map((s) => ({ n: s.n, slug: s.slug, title: s.title, file: s.file, topics: s.topics || [] })),
           counts: m.counts || {}
         });
 
-        const crumb = `${m.subject} · U${m.unitNo}`;
-        pushRecord(searchIndex, {
+        const crumb = `${m.subject} · ${m.navLabel || "U" + m.unitNo}`;
+        if (!m.singlePage) pushRecord(searchIndex, {
           url: `/content/${relPath}/index.html`, crumb, title: `${m.title} (overview)`,
           topics: (m.sections || []).flatMap((s) => s.topics || []).join(", "),
           text: m.summary || m.title
