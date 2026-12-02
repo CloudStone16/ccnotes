@@ -269,3 +269,23 @@ A notebook is **ready** only if ALL hold:
 10. All mathematical expressions across `data/*.json` and section HTMLs parse cleanly in KaTeX without syntax errors, with zero unformatted ASCII math in MCQ options.
 
 Exit non-zero on any failure with a precise list. `ccnotes-assemble` must not register on failure.
+
+---
+
+## 12. Single-page notebooks (notes-only, exam prep)
+
+A notebook whose manifest has `"singlePage": true` is a notes-only page: one or more sections and
+nothing else. Used for short decks and for exam-prep notes such as a past-paper analysis or a sample
+paper (`ccnotes-pyq`).
+
+- Required: `manifest.json`, `index.html` (may simply redirect to the first section), `sections/*.html`,
+  `build/decks.json` and `build/<deck>/coverage.json` (the source may be a PDF of past papers; its
+  "slides" are pages).
+- Not required: `isa/index.html`, `data/*.json`, `SKILL_SOURCE.md`, and the `data-section-check` /
+  `data-slide-mapping` regions. The viewer shows no Overview / ISA / flashcard links for it.
+- Optional `navLabel` (at most 6 characters, e.g. `"ESA"`, `"MOCK"`) replaces the `U<n>` badge in the
+  sidebar and search crumbs. Exam-prep notes take a free `unitNo` of 90 or above so they sort after the
+  real units; scaffold them with `tools/new-exam-note.mjs create` and register them with
+  `tools/new-exam-note.mjs finalize`, which runs the validator first.
+- Sections 3.1 (math), 5's root marker and includes, and 7 (offline) still apply in full.
+

@@ -54,20 +54,22 @@
         var ukids = el("div", { class: "kids" });
         var uhead = el("div", { class: "unit-h" }, [
           el("span", { class: "caret", text: "▾" }),
-          el("span", { class: "u-no", text: "U" + u.unitNo }),
+          el("span", { class: "u-no", text: u.navLabel || ("U" + u.unitNo) }),
           el("span", { text: u.title })
         ]);
         var ubox = el("div", { class: "unit collapsed" }, [uhead, ukids]);
         uhead.addEventListener("click", function () { ubox.classList.toggle("collapsed"); });
         var base = "/content/" + u.path + "/";
-        addLink(ukids, base + "index.html", "Overview");
+        if (!u.singlePage) addLink(ukids, base + "index.html", "Overview");
         (u.sections || []).forEach(function (s) {
           addLink(ukids, base + s.file, s.n + ". " + s.title, s.topics);
         });
-        addLink(ukids, base + "isa/index.html", "ISA prep", null, true);
-        ukids.appendChild(linkNode(base + "index.html#quickref", "Quick reference", true));
-        ukids.appendChild(linkNode(base + "index.html#formulas", "Formula sheet", true));
-        ukids.appendChild(linkNode(base + "index.html#flashcards", "Flashcards", true));
+        if (!u.singlePage) {
+          addLink(ukids, base + "isa/index.html", "ISA prep", null, true);
+          ukids.appendChild(linkNode(base + "index.html#quickref", "Quick reference", true));
+          ukids.appendChild(linkNode(base + "index.html#formulas", "Formula sheet", true));
+          ukids.appendChild(linkNode(base + "index.html#flashcards", "Flashcards", true));
+        }
         kids.appendChild(ubox);
       });
       tree.appendChild(box);

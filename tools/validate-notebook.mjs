@@ -24,8 +24,9 @@ export function validateNotebook(nbDir) {
     me.forEach((e) => E("manifest: " + e));
     for (const s of m.sections || []) if (!has(s.file)) E(`section file missing: ${s.file}`);
   }
+  const single = !!(m && m.singlePage); // notes-only notebook: no ISA page, banks or digest
   if (!has("index.html")) E("index.html missing");
-  if (!has("isa/index.html")) E("isa/index.html missing");
+  if (!single && !has("isa/index.html")) E("isa/index.html missing");
 
   // 2. slide coverage
   const decks = rd("build/decks.json", null);
@@ -47,6 +48,7 @@ export function validateNotebook(nbDir) {
   for (const s of (m && m.sections) || []) {
     if (!has(s.file)) continue;
     const html = fs.readFileSync(path.join(nbDir, s.file), "utf8");
+    if (single) continue;
     if (!/data-section-check/.test(html)) E(`${s.file}: no data-section-check region`);
     if (!/data-slide-mapping/.test(html)) E(`${s.file}: no data-slide-mapping region`);
   }
@@ -60,7 +62,7 @@ export function validateNotebook(nbDir) {
     "data/formulas.json": "formulas.schema.json"
   };
   const parsed = {};
-  for (const [f, sc] of Object.entries(dataFiles)) {
+  for (const [f, sc] of single ? [] : Object.entries(dataFiles)) {
     if (!has(f)) { E(`${f} missing`); continue; }
     try { parsed[f] = rd(f); } catch (e) { E(`${f}: invalid JSON`); continue; }
     validate(schema(sc), parsed[f]).forEach((e) => E(`${f}: ${e}`));
@@ -102,7 +104,8 @@ export function validateNotebook(nbDir) {
   }
 
   // 8. SKILL_SOURCE.md
-  if (!has("SKILL_SOURCE.md")) E("SKILL_SOURCE.md missing");
+  if (single) { /* single-page notebooks have no doubt-clarifier digest */ }
+  else if (!has("SKILL_SOURCE.md")) E("SKILL_SOURCE.md missing");
   else {
     const src = fs.readFileSync(path.join(nbDir, "SKILL_SOURCE.md"), "utf8");
     if (src.split("\n").length < 40) E("SKILL_SOURCE.md too short (<40 lines)");

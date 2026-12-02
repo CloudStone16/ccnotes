@@ -62,6 +62,7 @@ follow it, plus the CLI commands in section 3.
 | `ccnotes-theory` | 4-mark ISA theory questions with model answers and marking schemes (`data/theory.json`). |
 | `ccnotes-quickref` | Quick-reference points + formula sheet (`data/quickref.json`, `data/formulas.json`). |
 | `ccnotes-assemble` | Assembles the HTML pages, runs the validator, marks the notebook `ready`. |
+| `ccnotes-pyq` | Past-paper (PYQ/ESA) analysis: Sonnet subagents extract every question, `tools/pyq-aggregate.mjs` ranks topics per unit, then it writes an analysis + prediction note and a sample paper as single-page notebooks. |
 | `ccnotes-delete` | Permanently deletes a notebook and its tutoring skills (confirms first). |
 | `ccnotes-doubt-<id>` | Auto-generated per-notebook tutoring skill for student Q&A with slide citations. |
 
@@ -74,6 +75,8 @@ Run with `node` (default) or `bun` — pick whichever is installed:
 - **Scaffold a notebook**: `node tools/new-notebook.mjs "<Subject>" <unitNo> "<Title>"`
 - **Validate one notebook**: `node tools/validate-notebook.mjs <id|alias>`
 - **Validate the library**: `node tools/validate-all.mjs`
+- **Aggregate past-paper extracts**: `node tools/pyq-aggregate.mjs --out <dir> --current <codes> [--topic-map map.json] extract_*.json`
+- **Scaffold / register an exam-prep note**: `node tools/new-exam-note.mjs create "<Subject>" <90+> "<Title>" --slug <slug> --source "<pdf>" --pages <N> --label ESA` then `node tools/new-exam-note.mjs finalize <id>`
 - **Generate / refresh a doubt skill**: `node tools/gen-doubt-skill.mjs <id|alias>` (writes to `.claude/skills/` and `.agents/skills/`)
 - **Delete a notebook**: `node tools/delete-notebook.mjs <id|alias> [--yes]`
 - **Mirror skills to `.agents/skills/`**: `node tools/sync-skills.mjs`
